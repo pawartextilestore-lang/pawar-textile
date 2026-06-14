@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PAWAR TEXTILES | Legacy in Every Thread - Premium Saree Store</title>
+    <meta name="description" content="Discover premium silk, wedding, designer, and traditional sarees at PAWAR TEXTILES, Satana's premier luxury bridal and fashion destination.">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@1,400;1,600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #000000;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+        .serif-italic {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+        }
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .glass-nav {
+            background: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        /* Custom Spotlight Mechanics */
+        #hero-spotlight-container {
+            position: relative;
+            overflow: hidden;
+        }
+        .spotlight-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.45);
+            pointer-events: none;
+            z-index: 2;
+        }
+        .spotlight-mask {
+            position: absolute;
+            inset: 0;
+            background-image: url('https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            z-index: 1;
+            opacity: 0;
+            mix-blend-mode: normal;
+            pointer-events: none;
+            transition: opacity 0.5s ease;
+            clip-path: circle(0px at 0px 0px);
+        }
+        #hero-spotlight-container:hover .spotlight-mask {
+            opacity: 1;
+        }
+        /* Hide scrollbar for clean horizontal galleries */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: '#e8702a',
+                        brandHover: '#d2611f',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body x-data="{ mobileMenuOpen: false }">
+
+    <nav class="fixed top-0 left-0 w-full z-50 glass-nav transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 h-24 flex items-center justify-between">
+            <a href="#" class="text-2xl font-light tracking-[0.25em] text-white hover:text-brand transition-colors">
+                PAWAR <span class="font-medium text-brand">TEXTILES</span>
+            </a>
+            
+            <div class="hidden md:flex items-center space-x-10 text-[11px] font-medium tracking-[0.3em] uppercase">
+                <a href="#" class="text-brand transition-colors">Home</a>
+                <a href="#collections" class="hover:text-brand text-gray-300 transition-colors">Collections</a>
+                <a href="#reviews" class="hover:text-brand text-gray-300 transition-colors">Reviews</a>
+                <a href="#about" class="hover:text-brand text-gray-300 transition-colors">About</a>
+                <a href="#contact" class="hover:text-brand text-gray-300 transition-colors">Contact</a>
+            </div>
+
+            <button @click="mobileMenuOpen = true" class="md:hidden text-white focus:outline-none" aria-label="Open Menu">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 8h16M4 16h16"/></svg>
+            </button>
+        </div>
+    </nav>
+
+    <div x-show="mobileMenuOpen" 
+         x-transition:enter="transition ease-out duration-300"
+         x-transition:enter-start="opacity-0"
+         x-transition:enter-end="opacity-100"
+         x-transition:leave="transition ease-in duration-200"
+         x-transition:leave-start="opacity-100"
+         x-transition:leave-end="opacity-0"
+         class="fixed inset-0 z-50 bg-black/95 backdrop-blur-lg flex flex-col justify-center items-center" style="display: none;">
+        
+        <button @click="mobileMenuOpen = false" class="absolute top-8 right-6 text-white text-3xl focus:outline-none" aria-label="Close Menu">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+
+        <div class="flex flex-col space-y-8 text-center text-xl tracking-[0.25em] uppercase font-light">
+            <a href="#" @click="mobileMenuOpen = false" class="text-brand">Home</a>
+            <a href="#collections" @click="mobileMenuOpen = false" class="text-gray-300 hover:text-white">Collections</a>
+            <a href="#reviews" @click="mobileMenuOpen = false" class="text-gray-300 hover:text-white">Reviews</a>
+            <a href="#about" @click="mobileMenuOpen = false" class="text-gray-300 hover:text-white">About</a>
+            <a href="#contact" @click="mobileMenuOpen = false" class="text-gray-300 hover:text-white">Contact</a>
+        </div>
+    </div>
+
+    <section id="hero-spotlight-container" class="relative w-full h-screen bg-cover bg-center flex items-center justify-center pt-24" style="background-image: url('https://raw.githubusercontent.com/one-and-only-sidd/images/main/WhatsApp%20Image%202026-06-10%20at%204.14.46%20PM.jpeg');">
+        <div id="spotlight-mask" class="spotlight-mask"></div>
+        <div class="spotlight-overlay"></div>
+
+        <div class="relative z-10 text-center px-4 max-w-4xl mx-auto mix-blend-difference select-none pointer-events-auto">
+            <h1 class="text-5xl md:text-8xl font-light tracking-[0.08em] leading-tight mb-4">
+                Legacy in <br>
+                <span class="serif-italic font-normal tracking-normal text-brand">Every Thread</span>
+            </h1>
+            
+            <p class="text-xs md:text-sm tracking-[0.4em] uppercase text-gray-300 mb-12 font-medium">
+                Traditional • Designer • Party Wear Sarees
+            </p>
+            
+            <div class="flex flex-wrap justify-center gap-4 mb-16">
+                <a href="#collections" class="px-8 py-4 bg-brand hover:bg-brandHover text-white text-[11px] font-medium tracking-[0.3em] uppercase transition-all duration-300 rounded-none shadow-xl transform hover:-translate-y-0.5">
+                    Explore Collection
+                </a>
+                <a href="https://wa.me/9284556185" target="_blank" class="px-8 py-4 border border-white/20 bg-white/5 hover:bg-white/10 text-white text-[11px] font-medium tracking-[0.3em] uppercase transition-all duration-300 backdrop-blur-md">
+                    <i class="fab fa-whatsapp mr-2"></i> WhatsApp
+                </a>
+                <a href="https://www.instagram.com/pawartextiles" target="_blank" class="p-4 border border-white/20 bg-white/5 hover:bg-white/10 text-white transition-all duration-300 rounded-none">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="https://www.youtube.com/channel/UCa2K81Yx2rTT8tjgQ8jWFDw" target="_blank" class="p-4 border border-white/20 bg-white/5 hover:bg-white/10 text-white transition-all duration-300 rounded-none">
+                    <i class="fab fa-youtube"></i>
+                </a>
+            </div>
+
+            <div class="inline-flex flex-col items-center justify-center border-t border-white/10 pt-6 px-12">
+                <div class="flex items-center space-x-1 text-brand text-sm mb-1 tracking-wider">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <span class="text-white font-semibold ml-2 text-xs">5.0</span>
+                </div>
+                <p class="text-[10px] tracking-[0.2em] text-gray-400 uppercase">13 Premium Reviews • Satana, Maharashtra</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="collections" class="py-32 px-6 max-w-7xl mx-auto">
+        <div class="text-center mb-24">
+            <span class="text-brand text-xs tracking-[0.4em] uppercase block mb-3 font-medium">Curated Masterpieces</span>
+            <h2 class="text-3xl md:text-5xl font-light tracking-wide uppercase">The Signature <span class="serif-italic text-brand font-normal normal-case">Collections</span></h2>
+            <div class="w-12 h-[1px] bg-brand/60 mx-auto mt-6"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div class="glass p-8 border border-white/10">
+                <h3 class="text-xl font-light tracking-wider uppercase text-white mb-4">Silk Sarees</h3>
+                <p class="text-sm text-gray-300 tracking-wide font-light">Pure mulberry silks woven with timeless zari work motifs.</p>
+            </div>
+
+            <div class="glass p-8 border border-white/10">
+                <h3 class="text-xl font-light tracking-wider uppercase text-white mb-4">Designer Sarees</h3>
+                <p class="text-sm text-gray-300 tracking-wide font-light">Contemporary silhouettes combined with avant-garde modern detailing.</p>
+            </div>
+
+            <div class="glass p-8 border border-white/10">
+                <h3 class="text-xl font-light tracking-wider uppercase text-white mb-4">Wedding Sarees</h3>
+                <p class="text-sm text-gray-300 tracking-wide font-light">Opulent drapes meticulously handcrafted for your bridal masterpiece moment.</p>
+            </div>
+
+            <div class="glass p-8 border border-white/10">
+                <h3 class="text-xl font-light tracking-wider uppercase text-white mb-4">Party Wear Sarees</h3>
+                <p class="text-sm text-gray-300 tracking-wide font-light">Glamorous textures paired with sparkling cocktail embellishments.</p>
+            </div>
+
+            <div class="glass p-8 border border-white/10">
+                <h3 class="text-xl font-light tracking-wider uppercase text-white mb-4">Traditional Sarees</h3>
+                <p class="text-sm text-gray-300 tracking-wide font-light">Rooted heritage motifs celebrating cultural artistry across regions.</p>
+            </div>
+
+            <div class="glass p-8 border border-white/10">
+                <h3 class="text-xl font-light tracking-wider uppercase text-white mb-4">Daily Wear Sarees</h3>
+                <p class="text-sm text-gray-300 tracking-wide font-light">Lightweight, comfortable premium fabrics tailored for effortless grace.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="py-32 px-6 max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            <div class="space-y-8">
+                <div>
+                    <span class="text-brand text-xs tracking-[0.4em] uppercase block mb-3 font-medium">The Heritage Brand</span>
+                    <h2 class="text-3xl md:text-5xl font-light tracking-wide uppercase mb-6">About PAWAR <span class="serif-italic text-brand font-normal normal-case">TEXTILES</span></h2>
+                    <div class="w-12 h-[1px] bg-brand/60"></div>
+                </div>
+                
+                <p class="text-gray-300 font-light leading-relaxed tracking-wide text-sm md:text-base">
+                    PAWAR TEXTILES is a trusted saree destination in Satana offering traditional, designer, wedding, party wear and daily wear sarees. We focus on quality fabrics, elegant designs and excellent customer service. Our goal is to help every customer find the perfect saree for every occasion.
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-6">
+                    <div class="glass p-6">
+                        <i class="fas fa-map-marker-alt text-brand mb-4 text-lg"></i>
+                        <h4 class="text-xs uppercase tracking-widest text-gray-400 mb-2">Location</h4>
+                        <p class="text-xs font-light text-white leading-relaxed">Kakashri Shop, Chaugaon Road, Satana, Maharashtra</p>
+                    </div>
+                    <div class="glass p-6">
+                        <i class="fas fa-phone-alt text-brand mb-4 text-lg"></i>
+                        <h4 class="text-xs uppercase tracking-widest text-gray-400 mb-2">Inquiries</h4>
+                        <p class="text-xs font-light text-white tracking-widest">+91 9284556185</p>
+                    </div>
+                    <div class="glass p-6">
+                        <i class="fab fa-instagram text-brand mb-4 text-lg"></i>
+                        <h4 class="text-xs uppercase tracking-widest text-gray-400 mb-2">Instagram Portfolio</h4>
+                        <p class="text-xs font-light text-white tracking-wider">@pawartextiles</p>
+                    </div>
+                    <div class="glass p-6">
+                        <i class="fab fa-youtube text-brand mb-4 text-lg"></i>
+                        <h4 class="text-xs uppercase tracking-widest text-gray-400 mb-2">Video Catalog</h4>
+                        <p class="text-xs font-light text-white tracking-wider">PAWAR TEXTILES Official</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="reviews" class="py-32 bg-zinc-950/40 border-y border-white/5 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-24">
+                <span class="text-brand text-xs tracking-[0.4em] uppercase block mb-3 font-medium">Patron Testimonials</span>
+                <h2 class="text-3xl md:text-5xl font-light tracking-wide uppercase">The Word of <span class="serif-italic text-brand font-normal normal-case">Luxury</span></h2>
+                <div class="w-12 h-[1px] bg-brand/60 mx-auto mt-6"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="glass p-10 flex flex-col justify-between space-y-8 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 p-4 text-white/5 text-8xl font-serif select-none pointer-events-none">“</div>
+                    <div class="space-y-4">
+                        <div class="flex text-brand text-xs space-x-1">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p class="text-gray-300 font-light text-sm leading-relaxed tracking-wide italic">
+                            "Nice saree collection overall. My experience was satisfying. I found PAWAR TEXTILES to be the best shop for party wear and traditional sarees. Must visit."
+                        </p>
+                    </div>
+                    <h4 class="text-xs tracking-[0.2em] uppercase text-white font-medium">— Ratna Bachhav</h4>
+                </div>
+
+                <div class="glass p-10 flex flex-col justify-between space-y-8 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 p-4 text-white/5 text-8xl font-serif select-none pointer-events-none">“</div>
+                    <div class="space-y-4">
+                        <div class="flex text-brand text-xs space-x-1">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p class="text-gray-300 font-light text-sm leading-relaxed tracking-wide italic">
+                            "Nice shop. Good collection and excellent service. Must visit."
+                        </p>
+                    </div>
+                    <h4 class="text-xs tracking-[0.2em] uppercase text-white font-medium">— Mahendra Pawar</h4>
+                </div>
+
+                <div class="glass p-10 flex flex-col justify-between space-y-8 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 p-4 text-white/5 text-8xl font-serif select-none pointer-events-none">“</div>
+                    <div class="space-y-4">
+                        <div class="flex text-brand text-xs space-x-1">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p class="text-gray-300 font-light text-sm leading-relaxed tracking-wide italic">
+                            "Recently I visited PAWAR TEXTILES. Staff was polite, humble and understanding. Modern saree collection, soft fabrics, beautiful colour combinations and reasonable prices. Highly recommended."
+                        </p>
+                    </div>
+                    <h4 class="text-xs tracking-[0.2em] uppercase text-white font-medium">— Diplata Shewale</h4>
+                </div>
+
+                <div class="glass p-10 flex flex-col justify-between space-y-8 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 p-4 text-white/5 text-8xl font-serif select-none pointer-events-none">“</div>
+                    <div class="space-y-4">
+                        <div class="flex text-brand text-xs space-x-1">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p class="text-gray-300 font-light text-sm leading-relaxed tracking-wide italic">
+                            "Excellent service and quality products. The collection is updated regularly and shopping experience is smooth and enjoyable."
+                        </p>
+                    </div>
+                    <h4 class="text-xs tracking-[0.2em] uppercase text-white font-medium">— Swami Pawar</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-32 px-6 max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-stretch">
+            <div class="lg:col-span-5 glass p-12 flex flex-col justify-between space-y-12 border border-white/10">
+                <div>
+                    <span class="text-brand text-xs tracking-[0.4em] uppercase block mb-3 font-medium">Flagship Atelier</span>
+                    <h3 class="text-2xl md:text-3xl font-light uppercase tracking-wide text-white mb-2">PAWAR TEXTILES</h3>
+                    <p class="text-xs tracking-widest text-gray-400 uppercase mb-8">Satana, Maharashtra</p>
+                    <div class="w-12 h-[1px] bg-brand/60 mb-8"></div>
+                    
+                    <div class="space-y-6 text-sm font-light text-gray-300">
+                        <p class="leading-relaxed">
+                            <strong class="text-white block uppercase tracking-widest text-[11px] mb-2 text-brand">Address:</strong>
+                            Kakashri Shop, Chaugaon Road, Bhivasan Nagar, Seema Nagar, Satana, Maharashtra 423301
+                        </p>
+                        <p>
+                            <strong class="text-white block uppercase tracking-widest text-[11px] mb-2 text-brand">Phone:</strong>
+                            +91 9284556185
+                        </p>
+                    </div>
+                </div>
+
+                <div class="pt-6 border-t border-white/5 flex items-center justify-between">
+                    <div>
+                        <div class="flex items-center text-brand text-xs space-x-1 mb-1">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <span class="text-[10px] uppercase tracking-widest text-gray-400">13 Verified Ratings</span>
+                    </div>
+                    <span class="text-2xl font-light text-white tracking-widest">5.0 / 5.0</span>
+                </div>
+            </div>
+
+            <div class="lg:col-span-7 w-full h-[450px] lg:h-auto min-h-[400px] relative bg-zinc-900 border border-white/5">
+                <iframe class="absolute inset-0 w-full h-full filter grayscale invert contrast-125 opacity-75" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3738.435794825633!2d74.1989025!3d20.5906263!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bdec5005b45ffff%3A0x6b7724a7ba5d1645!2sSatana%2C%20Maharashtra!5e0!3m2!1sen!2sin!4v1710000000000!5m2!1sen!2sin" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-zinc-950 border-t border-white/5 text-center px-6">
+        <span class="text-brand text-xs tracking-[0.4em] uppercase block mb-3 font-medium">Digital Footprint</span>
+        <h2 class="text-2xl md:text-4xl font-light tracking-wide uppercase mb-8">Follow Our <span class="serif-italic text-brand font-normal normal-case">Journey</span></h2>
+        
+        <div class="flex flex-wrap justify-center gap-6">
+            <a href="https://www.instagram.com/pawartextiles" target="_blank" class="px-8 py-4 border border-white/10 hover:border-brand/40 bg-white/5 text-xs font-medium uppercase tracking-[0.2em] transition-all duration-300 flex items-center space-x-3">
+                <i class="fab fa-instagram text-brand"></i><span>Instagram</span>
+            </a>
+            <a href="https://www.youtube.com/channel/UCa2K81Yx2rTT8tjgQ8jWFDw" target="_blank" class="px-8 py-4 border border-white/10 hover:border-brand/40 bg-white/5 text-xs font-medium uppercase tracking-[0.2em] transition-all duration-300 flex items-center space-x-3">
+                <i class="fab fa-youtube text-brand"></i><span>YouTube</span>
+            </a>
+            <a href="https://wa.me/9284556185" target="_blank" class="px-8 py-4 border border-white/10 hover:border-brand/40 bg-white/5 text-xs font-medium uppercase tracking-[0.2em] transition-all duration-300 flex items-center space-x-3">
+                <i class="fab fa-whatsapp text-brand"></i><span>WhatsApp Business</span>
+            </a>
+        </div>
+    </section>
+
+    <script>
+        // Interactive Spotlight Mask calculations
+        const container = document.getElementById('hero-spotlight-container');
+        const mask = document.getElementById('spotlight-mask');
+
+        container.addEventListener('mousemove', (e) => {
+            const rect = container.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            
+            // Creates smooth circular lens following mouse coordinate inputs
+            mask.style.clipPath = `circle(180px at ${x}px ${y}px)`;
+        });
+
+        container.addEventListener('mouseleave', () => {
+            mask.style.clipPath = 'circle(0px at 0px 0px)';
+        });
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
